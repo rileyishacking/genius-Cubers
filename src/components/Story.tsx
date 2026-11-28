@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
+import { type ReactNode, type MouseEvent } from 'react';
 
 type Section = {
   id: string;
@@ -45,26 +45,8 @@ const SECTIONS: Section[] = [
   },
 ];
 
-/* فيديو القصة: تشغيل بالضغط، بالصوت، وأدوات التحكم تظهر بعد أول تشغيل. */
+/* قسم القصة: صورة ثابتة بدل الفيديو، حتى يبقى الموقع خفيفاً. */
 export default function Story() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-
-  const play = () => {
-    const v = ref.current;
-    if (!v) return;
-    v.controls = true;
-    setPlaying(true);
-    v.play().catch(() => setPlaying(false));
-  };
-  const ended = () => {
-    const v = ref.current;
-    if (!v) return;
-    v.controls = false;
-    v.currentTime = 0;
-    setPlaying(false);
-  };
-
   /* الروابط الداخلية تمرّر بنعومة بدل قفزة مفاجئة */
   const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     if (!href.startsWith('#')) return;
@@ -82,16 +64,10 @@ export default function Story() {
         </div>
       </div>
 
-      {/* الفيديو يخرج من حدود العمود ويأخذ عرض الشاشة */}
+      {/* الصورة تخرج من حدود العمود وتأخذ عرض الشاشة */}
       <div className="story-stage">
-        <div className={'story-video' + (playing ? ' playing' : '')} id="storyBox">
-          <video ref={ref} id="storyVid" poster="/media/feat-poster.jpg" preload="metadata" playsInline onEnded={ended}>
-            <source src="/media/feat-full.mp4" type="video/mp4" />
-          </video>
-          <button className="story-play" id="storyPlay" type="button" aria-label="تشغيل الفيديو" onClick={play}>
-            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-            <span>شغّل</span>
-          </button>
+        <div className="story-video">
+          <img src="/media/feat-poster.jpg" alt="لقطة من قصة GENIUS" loading="lazy" />
         </div>
       </div>
 
